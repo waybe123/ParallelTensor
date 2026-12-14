@@ -1,0 +1,30 @@
+name: Build and release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install build
+          python -m build
+          python -m venv /tmp/verify
+          source /tmp/verify/bin/activate
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install dist/*.whl pytest ruff
+          ruff check
+          pytest -q
+          paralleltensor --version
+          paralleltensor inspect
+          cp benchmarks/summary.md dist/
+          cd dist
+          sha256sum *.whl *.tar.gz summary.md > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - run: gh release create v1.0.0 dist/* --target "$GITHUB_SHA" --title "ParallelTensor v1.0.0" --notes-file benchmarks/summary.md
+        env:
+          GH_TOKEN: ${{ github.token }}

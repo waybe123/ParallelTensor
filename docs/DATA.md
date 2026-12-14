@@ -1,0 +1,1 @@
+UCI Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, DOI 10.24432/C50P49. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Unmodified digits.csv.gz from scikit-learn (1797 samples).

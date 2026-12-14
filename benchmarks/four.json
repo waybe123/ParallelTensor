@@ -1,0 +1,17 @@
+{
+  "seconds": 0.1189246999565512,
+  "samples_s": 36249.828686345325,
+  "step_ms": 3.3034638876819775,
+  "loss": 2.125486837576006,
+  "accuracy": 0.7722222208976746,
+  "sync_error": 0.0,
+  "compute_and_optimizer_s": 0.039920199546031654,
+  "duplicates": 0,
+  "communication_s": 0.07741930044721812,
+  "operations": 36,
+  "payload_bytes": 519840,
+  "barrier_s": 0.0015851999633014202,
+  "peak_ram_mb": 270.79,
+  "cuda_peak_mb": null,
+  "max_error": 2.9802322387695312e-08
+}

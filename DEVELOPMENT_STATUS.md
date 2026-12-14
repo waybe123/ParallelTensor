@@ -1,0 +1,1 @@
+Disk exhaustion interrupted initial formatting and coverage. Source recovered and retested using in-memory parent coverage. Windows Torch 2.9.1+cu128 could not initialize Gloo. Torch 2.7.1+cpu passed local spawn tests and real 2/4-process training. No MNIST, live compression, 1F1B or injected worker failure test. Release workflow tests wheel in a fresh Linux environment.

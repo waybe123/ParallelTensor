@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.*cache/
+.coverage
+*.safetensors
+*.npz
+*.wav
+.venv/
+.coverage.*
